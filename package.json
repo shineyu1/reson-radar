@@ -1,0 +1,38 @@
+{
+  "name": "reson",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:foundation": "npm run build --workspace=@reson/core && npm run build --workspace=@reson/brain-contract && npm run build --workspace=@reson/db",
+    "build": "npm run build:foundation && npm run build --workspace=@reson/tools && npm run build --workspace=@reson/brain-runtime && npm run build --workspace=@reson/mcp-server && npm run build --workspace=@reson/server && npm run build --workspace=@reson/web && npm run build --workspace=@reson/bell-agent",
+    "typecheck:foundation": "npm run typecheck --workspace=@reson/core && npm run typecheck --workspace=@reson/brain-contract && npm run typecheck --workspace=@reson/db",
+    "demo:offline": "node examples/minimal-offline-demo.mjs",
+    "migrate:legacy": "tsx packages/db/scripts/migrate-legacy.ts",
+    "test:core": "tsx --test --test-concurrency=4 tests/01-migration-and-db.test.ts tests/02-security-and-paywall.test.ts tests/03-billing-bepusdt.test.ts tests/05-brain-contract-and-mcp.test.ts tests/32-true-signal-momentum.test.ts tests/33-smart-backing-privacy.test.ts tests/37-heavyweights-and-pretge-funding-gate.test.ts tests/38-universal-search-normalization.test.ts tests/72-v21-monitoring-state-fe.test.ts tests/73-v21-meme-launchpad-sector.test.ts tests/77-v21-btc-ecosystem.test.ts tests/83-v21-archived-filtered-fe.test.ts tests/110-v3-wave2a-filters-risk-calendar-alerts.test.ts tests/114-v3-kill-event-loop-blockers.test.ts tests/115-v3-web-worker-split-and-fast-reads.test.ts tests/116-v3-pipeline-p1-tracking-truth.test.ts tests/117-v3-pipeline-p2-accounts-ai-push.test.ts tests/120-v3-foreground-ai-gate-and-tco-hygiene.test.ts tests/121-v3-product-audit-root-fixes.test.ts tests/122-v3-mature-registry-and-multichain.test.ts tests/123-v3-signal-tiering-and-selected-hygiene.test.ts tests/124-v3-push-remediation.test.ts tests/126-reson-web-oom-fixes.test.ts tests/126-worker-stability-and-lag-guards.test.ts tests/127-special-pool-bounded-query.test.ts tests/128-notification-featured-pick.test.ts tests/129-unbound-alert-rules.test.ts tests/130-scheme-b-onboarding-and-campaign-access.test.ts tests/131-zero-ai-high-resonance-resurrection.test.ts tests/132-disable-defillama-signal-source.test.ts",
+    "test:offline": "npm run test:core",
+    "test:migration": "tsx --test tests/01-migration-and-db.test.ts",
+    "test:security": "tsx --test tests/02-security-and-paywall.test.ts",
+    "test:billing": "tsx --test tests/03-billing-bepusdt.test.ts",
+    "test:brain": "tsx --test tests/05-brain-contract-and-mcp.test.ts",
+    "test": "npm run test:offline"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.96",
+    "@mastra/core": "^1.86.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,35 @@
+# Secrets, local environment files & SSH keys (NEVER commit)
+.env
+.env.*
+!.env.example
+deploy/*.env
+deploy/*.pem
+deploy/*.key
+*_ed25519*
+*.pem
+*.key
+
+# Runtime databases, WAL/SHM journals, JSONL audit logs & caches
+.cache/
+data/
+*.db*
+*.sqlite*
+*.jsonl
+
+# Dependencies, build artifacts & archives
+node_modules/
+dist/
+*.tsbuildinfo
+*.tar.gz
+*.tgz
+*.zst
+*.zip
+
+# Local agent / OS / log noise
+%SystemDrive%/
+.claude/
+.agents/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

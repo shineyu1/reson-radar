@@ -1,0 +1,10 @@
+{
+  "versionId": "v0-baseline-6e53b22e",
+  "skillPath": "chains/elysium.md",
+  "previousVersionId": null,
+  "sha256": "6e53b22e9557ae35bca6e65c4d115376cb54129c83efecf5cf376021b14e95ea",
+  "author": "system",
+  "reason": "Initial baseline snapshot",
+  "diff": "(baseline)",
+  "createdAt": "2026-11-26T16:07:19.204Z"
+}

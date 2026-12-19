@@ -1,0 +1,83 @@
+/* Commercial Editorial Micro-Motion & Tabular Instrument Utilities */
+
+.mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ar-row-grow-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ar-tick-spring {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ar-sheen-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.ar-row-enter {
+  animation: ar-row-grow-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ar-tick-pop {
+  animation: ar-tick-spring 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ar-fresh-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ar-fresh-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+  animation: ar-sheen-sweep 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='dark'] .ar-fresh-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+/* Crisp commercial card elevation & hairline borders */
+.ar-card-elevated {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--border);
+}
+
+:root[data-theme='dark'] .ar-card-elevated {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-row-enter,
+  .ar-tick-pop,
+  .ar-fresh-shimmer::after {
+    animation: none !important;
+  }
+}

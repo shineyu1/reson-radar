@@ -1,0 +1,10 @@
+{
+  "versionId": "v0-baseline-8d1f0b0b",
+  "skillPath": "chains/robinhood.md",
+  "previousVersionId": null,
+  "sha256": "8d1f0b0b93b6ccf853cbc69593ee99b6307cacfddcfc8bef2fac40b6227eb9f6",
+  "author": "system",
+  "reason": "Initial baseline snapshot",
+  "diff": "(baseline)",
+  "createdAt": "2026-11-26T16:07:19.209Z"
+}

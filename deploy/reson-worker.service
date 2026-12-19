@@ -1,0 +1,30 @@
+[Unit]
+Description=Reson Pre-TGE Intelligence Background Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/reson
+EnvironmentFile=/opt/reson/.env
+Environment=RESON_ROLE=worker
+Environment=WORKER_INTERNAL_PORT=3002
+# Keep V8 heap bounded below MemoryHigh so GC reclaims proactively on 2GB VPS
+Environment=NODE_OPTIONS=--max-old-space-size=448
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+MemoryHigh=640M
+MemoryMax=768M
+ExecStart=/usr/bin/node /opt/reson/apps/server/dist/index.js
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=reson-worker
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="reson-arc-l" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B42C4"/>
+      <stop offset="100%" stop-color="#8B74FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="#FFFFFF" stroke="#E4E7EE" stroke-width="1.5"/>
+  <g stroke="url(#reson-arc-l)" stroke-width="3.1" stroke-linecap="round">
+    <path d="M10 32A22 22 0 0 1 32 10"/>
+    <path d="M16 32A16 16 0 0 1 32 16" stroke-opacity="0.86"/>
+    <path d="M22 32A10 10 0 0 1 32 22" stroke-opacity="0.72"/>
+    <path d="M54 32A22 22 0 0 1 32 54"/>
+    <path d="M48 32A16 16 0 0 1 32 48" stroke-opacity="0.86"/>
+    <path d="M42 32A10 10 0 0 1 32 42" stroke-opacity="0.72"/>
+  </g>
+  <circle cx="32" cy="32" r="4.8" fill="#10B981"/>
+</svg>

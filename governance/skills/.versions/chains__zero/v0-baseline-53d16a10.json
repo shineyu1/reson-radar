@@ -1,0 +1,10 @@
+{
+  "versionId": "v0-baseline-53d16a10",
+  "skillPath": "chains/zero.md",
+  "previousVersionId": null,
+  "sha256": "53d16a10034ff130c8af5f95ebbf4f9a1ea2a98d951f0d02618d47e0b95cb85a",
+  "author": "system",
+  "reason": "Initial baseline snapshot",
+  "diff": "(baseline)",
+  "createdAt": "2026-11-26T16:07:19.210Z"
+}

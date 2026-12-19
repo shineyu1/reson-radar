@@ -1,0 +1,29 @@
+[Unit]
+Description=Reson Pre-TGE Intelligence Web API Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/reson
+EnvironmentFile=/opt/reson/.env
+Environment=RESON_ROLE=web
+Environment=RESON_WORKER_INTERNAL_URL=http://127.0.0.1:3002
+# Heap cap kept at 384M as a guardrail (do NOT raise to mask leaks): web role runs no heavy
+# multi-endpoint warm loop by default and all read caches are LRU + byte-budgeted.
+Environment=NODE_OPTIONS=--max-old-space-size=384
+ExecStart=/usr/bin/node /opt/reson/apps/server/dist/index.js
+Restart=always
+RestartSec=5
+# Bound worst-case RSS on the 2GB VPS so a regression can never pressure the host/worker.
+MemoryHigh=640M
+MemoryMax=800M
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=reson
+
+[Install]
+WantedBy=multi-user.target

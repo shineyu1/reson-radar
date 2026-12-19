@@ -1,0 +1,10 @@
+{
+  "versionId": "v0-baseline-80f57fe9",
+  "skillPath": "triage-and-scam-defense.md",
+  "previousVersionId": null,
+  "sha256": "80f57fe9c73e6061ae41682154d1449ead115ec3bd10ab76696fa3e0e72985e7",
+  "author": "system",
+  "reason": "Initial baseline snapshot",
+  "diff": "(baseline)",
+  "createdAt": "2026-11-26T16:07:19.213Z"
+}

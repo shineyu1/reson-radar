@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reson 伴侣 · Web3 共振雷达</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="brand-row">
+        <span class="reson-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+            <g stroke="#8B74FF" stroke-width="3.8" stroke-linecap="round">
+              <path d="M10 32A22 22 0 0 1 32 10" />
+              <path d="M16.5 32A15.5 15.5 0 0 1 32 16.5" stroke-opacity="0.82" />
+              <path d="M23 32A9 9 0 0 1 32 23" stroke-opacity="0.66" />
+              <path d="M54 32A22 22 0 0 1 32 54" />
+              <path d="M47.5 32A15.5 15.5 0 0 1 32 47.5" stroke-opacity="0.82" />
+              <path d="M41 32A9 9 0 0 1 32 41" stroke-opacity="0.66" />
+            </g>
+            <circle cx="32" cy="32" r="5" fill="#34D399" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Reson 伴侣</h1>
+          <p class="brand-sub">Web3 共振雷达 · Chrome MV3</p>
+        </div>
+      </div>
+      <span id="healthBadge" class="status-badge tone-neutral">
+        <span class="dot"></span>
+        <span id="healthText">待检测</span>
+      </span>
+    </header>
+
+    <section class="panel">
+      <label class="field-label" for="apiBaseUrl">Reson 后端地址</label>
+      <div class="input-row">
+        <input id="apiBaseUrl" type="url" placeholder="http://127.0.0.1:3480" autocomplete="off" />
+        <button id="testConnBtn" type="button" class="btn btn-secondary">测试连接</button>
+      </div>
+      <p id="connHint" class="field-hint">默认连接本机 Reson 服务，支持自定义 HTTPS 域名。</p>
+    </section>
+
+    <section class="panel">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">X / Twitter 情报徽章</div>
+          <div class="toggle-desc">主页叠加聪明钱共振、改名排雷与一键追踪</div>
+        </div>
+        <label class="switch">
+          <input id="enableXBadge" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">GMGN 共振雷达</div>
+          <div class="toggle-desc">展示发射台信号、大号一键复制 CA 与排雷提示</div>
+        </div>
+        <label class="switch">
+          <input id="enableGmgn" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="mode-row">
+        <span class="field-label m0">GMGN 视图模式</span>
+        <div class="segmented" role="group" aria-label="GMGN 视图模式">
+          <button id="modeFloating" type="button" class="seg-btn active" data-mode="floating">悬浮窗</button>
+          <button id="modeInline" type="button" class="seg-btn" data-mode="inline">混排注入</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label class="field-label" for="highlightKeywords">关键词高亮（逗号或换行分隔）</label>
+      <textarea id="highlightKeywords" rows="2" placeholder="例如：Four.meme, Flap, Binance Alpha, AI"></textarea>
+
+      <label class="field-label mt-8" for="muteKeywords">屏蔽词过滤（命中自动隐藏）</label>
+      <textarea id="muteKeywords" rows="2" placeholder="例如：空投广告, 搬运, 抽奖"></textarea>
+    </section>
+
+    <footer class="popup-footer">
+      <button id="saveBtn" type="button" class="btn btn-primary">保存配置</button>
+      <button id="openWebBtn" type="button" class="btn btn-secondary">打开 Reson 网页端 ↗</button>
+    </footer>
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

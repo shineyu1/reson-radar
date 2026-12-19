@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="reson-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171628"/>
+      <stop offset="100%" stop-color="#0B0C10"/>
+    </linearGradient>
+    <linearGradient id="reson-arc" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6E56CF"/>
+      <stop offset="55%" stop-color="#8B74FF"/>
+      <stop offset="100%" stop-color="#B9A9FF"/>
+    </linearGradient>
+    <radialGradient id="reson-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#reson-bg)" stroke="#8B74FF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="13" fill="url(#reson-glow)"/>
+  <g stroke="url(#reson-arc)" stroke-width="3" stroke-linecap="round">
+    <path d="M10 32A22 22 0 0 1 32 10"/>
+    <path d="M16 32A16 16 0 0 1 32 16" stroke-opacity="0.86"/>
+    <path d="M22 32A10 10 0 0 1 32 22" stroke-opacity="0.72"/>
+    <path d="M54 32A22 22 0 0 1 32 54"/>
+    <path d="M48 32A16 16 0 0 1 32 48" stroke-opacity="0.86"/>
+    <path d="M42 32A10 10 0 0 1 32 42" stroke-opacity="0.72"/>
+  </g>
+  <circle cx="32" cy="32" r="4.6" fill="#34D399"/>
+</svg>

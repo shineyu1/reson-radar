@@ -1,0 +1,27 @@
+{
+  "name": "@reson/brain-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.96",
+    "@reson/brain-contract": "*",
+    "@reson/core": "*",
+    "@reson/db": "*",
+    "@reson/tools": "*",
+    "@mastra/core": "^1.86.0",
+    "zod": "^3.25.76"
+  }
+}
