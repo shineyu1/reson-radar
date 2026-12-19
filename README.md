@@ -1,6 +1,6 @@
 # Reson
 
-![Reson](docs/assets/reson-hero.png)
+![Reson](docs/assets/reson-hero.webp)
 
 **Web3 早期项目情报与跟进工作台** —— 聚焦 **Pre-TGE（未发币）到刚开盘抢头批** 的早期机会发现、降噪研判、分层跟进与精准提醒。
 
